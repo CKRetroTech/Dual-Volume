@@ -6,9 +6,9 @@ set -e
 : "${ANDROID_JAR:?set ANDROID_JAR to an android.jar (API 30 or newer)}"
 : "${KEYSTORE:?set KEYSTORE to your signing keystore}"
 AAPT_JAR="${AAPT_JAR:-/usr/lib/android-sdk/platforms/android-23/android.jar}"
-rm -rf obj out && mkdir obj out
-aapt package -f -M AndroidManifest.xml -S res -I "$AAPT_JAR" -F out/u.apk
-javac -nowarn --release 8 -cp "$ANDROID_JAR" -d obj $(find src -name '*.java')
+rm -rf obj out gen && mkdir obj out gen
+aapt package -f -M AndroidManifest.xml -S res -I "$AAPT_JAR" -J gen -F out/u.apk
+javac -nowarn --release 8 -cp "$ANDROID_JAR" -d obj $(find src gen -name '*.java')
 dalvik-exchange --dex --min-sdk-version=26 --output=out/classes.dex obj
 (cd out && zip -q u.apk classes.dex)
 zipalign -f 4 out/u.apk out/aligned.apk

@@ -6,3 +6,4 @@ obj/
 out/
 *.apk
 *.idsig
+gen/

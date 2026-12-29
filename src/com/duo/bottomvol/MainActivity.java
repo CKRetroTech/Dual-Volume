@@ -1,6 +1,13 @@
 package com.duo.bottomvol;
 
 import android.app.Activity;
+import android.app.Dialog;
+import android.content.ActivityNotFoundException;
+import android.content.pm.PackageManager;
+import android.graphics.Color;
+import android.graphics.drawable.ColorDrawable;
+import android.view.Window;
+import android.widget.Toast;
 import android.content.ComponentName;
 import android.content.Intent;
 import android.content.SharedPreferences;
@@ -46,7 +53,10 @@ public class MainActivity extends Activity {
         header.addView(icon, new LinearLayout.LayoutParams(dp(48), dp(48)));
         TextView name = text("Dual Volume", 26, TEXT, true);
         name.setPadding(dp(14), 0, 0, 0);
-        header.addView(name);
+        header.addView(name, new LinearLayout.LayoutParams(0, -2, 1));
+        header.addView(action("About", LINE, TEXT, new View.OnClickListener() {
+            @Override public void onClick(View v) { showAbout(); }
+        }), new LinearLayout.LayoutParams(-2, dp(44)));
         page.addView(header);
 
         boolean canWrite = Settings.System.canWrite(this);
@@ -136,6 +146,70 @@ public class MainActivity extends Activity {
             }
         });
         return b;
+    }
+
+    private void showAbout() {
+        final Dialog dialog = new Dialog(this);
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+
+        LinearLayout panel = column();
+        panel.setGravity(Gravity.CENTER_HORIZONTAL);
+        panel.setBackground(box(CARD, 24));
+        panel.setPadding(dp(24), dp(20), dp(24), dp(16));
+
+        ImageView icon = new ImageView(this);
+        icon.setImageResource(getApplicationInfo().icon);
+        panel.addView(icon, new LinearLayout.LayoutParams(dp(64), dp(64)));
+        panel.addView(centred(text("Dual Volume", 22, TEXT, true)), below(10));
+        String version = "";
+        try {
+            version = getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
+        } catch (PackageManager.NameNotFoundException ignored) { }
+        panel.addView(centred(text("Version " + version, 13, MUTED, false)), below(2));
+
+        LinearLayout link = row();
+        link.setBackground(box(LINE, 14));
+        link.setPadding(dp(16), dp(10), dp(16), dp(10));
+        link.setFocusable(true);
+        link.setClickable(true);
+        ImageView youtube = new ImageView(this);
+        youtube.setImageResource(R.drawable.ic_youtube);
+        link.addView(youtube, new LinearLayout.LayoutParams(dp(32), dp(32)));
+        LinearLayout words = column();
+        words.setPadding(dp(14), 0, 0, 0);
+        words.addView(text("CyberKewl\'s Retro Tech", 15, TEXT, true));
+        words.addView(text("youtube.com/ckretrotech", 13, MUTED, false));
+        link.addView(words, new LinearLayout.LayoutParams(0, -2, 1));
+        link.addView(text("\u203A", 24, MUTED, false));
+        link.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                try {
+                    startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("https://www.youtube.com/ckretrotech")));
+                } catch (ActivityNotFoundException e) {
+                    Toast.makeText(MainActivity.this, "No app can open this link", Toast.LENGTH_SHORT).show();
+                }
+            }
+        });
+        panel.addView(link, below(16));
+
+        LinearLayout footer = row();
+        footer.setGravity(Gravity.END);
+        footer.addView(action("Close", BLUE, BG, new View.OnClickListener() {
+            @Override public void onClick(View v) { dialog.dismiss(); }
+        }), new LinearLayout.LayoutParams(-2, dp(44)));
+        panel.addView(footer, below(14));
+
+        ScrollView scroll = new ScrollView(this);
+        scroll.addView(panel);
+        dialog.setContentView(scroll);
+        dialog.getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
+        dialog.show();
+        dialog.getWindow().setLayout(dp(400), -2);
+    }
+
+    private TextView centred(TextView t) {
+        t.setGravity(Gravity.CENTER);
+        return t;
     }
 
     private View guide(boolean canWrite, boolean service) {
