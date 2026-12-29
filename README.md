@@ -15,11 +15,11 @@ The volume bar can be turned off, or shown on either screen.
 
 ## Screenshots
 
-![Dual Volume main screen](screenshots/main-screen.png)
+![Dual Volume with the bottom screen volume bar](screenshots/bottom-volume-bar.png)
 
-| Top screen volume bar | Bottom screen volume bar |
+| Top screen volume bar | Settings and permissions |
 |---|---|
-| ![Top screen volume bar](screenshots/top-volume-bar.png) | ![Bottom screen volume bar](screenshots/bottom-volume-bar.png) |
+| ![Top screen volume bar](screenshots/top-volume-bar.png) | ![Settings and permissions](screenshots/main-screen.png) |
 
 ## Install
 
