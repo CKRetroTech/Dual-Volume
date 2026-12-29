@@ -178,13 +178,13 @@ public class MainActivity extends Activity {
         LinearLayout words = column();
         words.setPadding(dp(14), 0, 0, 0);
         words.addView(text("CyberKewl\'s Retro Tech", 15, TEXT, true));
-        words.addView(text("youtube.com/ckretrotech", 13, MUTED, false));
+        words.addView(text("youtube.com/@ckretrotech", 13, MUTED, false));
         link.addView(words, new LinearLayout.LayoutParams(0, -2, 1));
         link.addView(text("\u203A", 24, MUTED, false));
         link.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
                 try {
-                    startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("https://www.youtube.com/ckretrotech")));
+                    startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("https://www.youtube.com/@ckretrotech")));
                 } catch (ActivityNotFoundException e) {
                     Toast.makeText(MainActivity.this, "No app can open this link", Toast.LENGTH_SHORT).show();
                 }

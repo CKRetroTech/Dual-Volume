@@ -90,7 +90,7 @@ Dual Volume was developed with the help of Claude, Anthropic’s AI assistant, w
 
 ## More from me
 
-<a href="https://www.youtube.com/ckretrotech"><img src="https://img.shields.io/badge/-FF0000?style=flat&logo=youtube&logoColor=white" alt="YouTube" height="20" align="top"></a> My Youtube Channel: [CyberKewl's Retro Tech](https://www.youtube.com/ckretrotech)
+<a href="https://www.youtube.com/@ckretrotech"><img src="https://img.shields.io/badge/-FF0000?style=flat&logo=youtube&logoColor=white" alt="YouTube" height="20" align="top"></a> My Youtube Channel: [CyberKewl's Retro Tech](https://www.youtube.com/@ckretrotech)
 
 ## Credits
 
