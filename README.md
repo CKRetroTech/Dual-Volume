@@ -6,8 +6,8 @@ It also shows an on-screen notification as the volume goes up or down. You can c
 
 | Hold | Action |
 |---|---|
-| Select + R2 / L2 | Bottom screen volume up / down |
 | Select + R1 / L1 | Top screen volume up / down (the device’s own shortcut; Dual Volume shows a bar) |
+| Select + R2 / L2 | Bottom screen volume up / down |
 
 The volume bar can be turned off, or shown on either screen.
 
