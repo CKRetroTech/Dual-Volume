@@ -1,6 +1,6 @@
 # Dual Volume
 
-📺 **YouTube:** [CKRetroTech](https://www.youtube.com/ckretrotech)
+<a href="https://www.youtube.com/ckretrotech"><img src="https://img.shields.io/badge/-FF0000?style=flat&logo=youtube&logoColor=white" alt="YouTube" height="20" align="top"></a> [My Youtube Channel: CyberKewl's Retro Tech](https://www.youtube.com/ckretrotech)
 
 Controller shortcuts for the two screen volumes on the Retroid Pocket Duo.
 
@@ -11,9 +11,19 @@ Controller shortcuts for the two screen volumes on the Retroid Pocket Duo.
 
 The volume bar can be turned off, or shown on either screen.
 
+## Screenshots
+
+![Dual Volume main screen](screenshots/main-screen.png)
+
+| Top screen volume bar | Bottom screen volume bar |
+|---|---|
+| ![Top screen volume bar](screenshots/top-volume-bar.png) | ![Bottom screen volume bar](screenshots/bottom-volume-bar.png) |
+
 ## Install
 
-Download `DualVolume-1.0.apk` from the [latest release](https://github.com/CKRetroTech/dual-volume/releases/latest). A normal tap install is blocked because the app targets an older Android version (needed to change the bottom screen volume), so use one of these methods.
+> **Unfortunately, a typical tap-to-install will not work.** Dual Volume has to target an older Android version (API 22), because that lets it change the bottom screen volume by itself. Newer Android versions block installing such apps the normal way, so **you must use one of the two methods below.**
+
+First, download `DualVolume-1.0.apk` from the [latest release](https://github.com/CKRetroTech/dual-volume/releases/latest).
 
 ### Method 1: Shizuku (no PC)
 
@@ -37,8 +47,6 @@ cp /sdcard/Download/DualVolume-1.0.apk /data/local/tmp/ && pm install --bypass-l
 ```
 
 4. Wait for `Success`.
-
-If your download was saved as `DualVolume-1.0 (1).apk`, rename it first.
 
 ### Method 2: PC with adb
 
