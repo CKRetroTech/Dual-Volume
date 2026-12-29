@@ -1,8 +1,8 @@
-# Dual Volume
+# Dual Volume for Dual-Screen Handhelds
 
 <a href="https://www.youtube.com/ckretrotech"><img src="https://img.shields.io/badge/-FF0000?style=flat&logo=youtube&logoColor=white" alt="YouTube" height="20" align="top"></a> My Youtube Channel: [CyberKewl's Retro Tech](https://www.youtube.com/ckretrotech)
 
-Dual Volume lets you control the volume of the top and bottom screens independently using your controller. The Retroid Pocket Duo has built-in support for **Select + L1/R1** to lower and raise the top screen volume. Dual Volume adds **Select + L2/R2** to lower and raise the bottom screen volume.
+Dual Volume lets you control the volume of the top and bottom screens of your dual-screen handheld independently using your controller. Tested with the Retroid Pocket Duo handheld and with an external Bluetooth controller (AceMagic T50). The Retroid Pocket Duo has built-in support for **Select + L1/R1** to lower and raise the top screen volume. Dual Volume adds **Select + L2/R2** to lower and raise the bottom screen volume.
 
 It also shows an on-screen notification as the volume goes up or down. You can choose which screen it appears on, or simply turn it off.
 
@@ -15,11 +15,13 @@ The volume bar can be turned off, or shown on either screen.
 
 ## Screenshots
 
-![Dual Volume with the bottom screen volume bar](screenshots/bottom-volume-bar.png)
+### Main App
 
-| Top screen volume bar | Settings and permissions |
+![Dual Volume main app: settings and permissions](screenshots/main-screen.png)
+
+| Top screen volume bar | Bottom screen volume bar |
 |---|---|
-| ![Top screen volume bar](screenshots/top-volume-bar.png) | ![Settings and permissions](screenshots/main-screen.png) |
+| ![Top screen volume bar](screenshots/top-volume-bar.png) | ![Bottom screen volume bar](screenshots/bottom-volume-bar.png) |
 
 ## Install
 
