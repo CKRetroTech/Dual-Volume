@@ -1,8 +1,10 @@
 # Dual Volume
 
-<a href="https://www.youtube.com/ckretrotech"><img src="https://img.shields.io/badge/-FF0000?style=flat&logo=youtube&logoColor=white" alt="YouTube" height="20" align="top"></a> [My Youtube Channel: CyberKewl's Retro Tech](https://www.youtube.com/ckretrotech)
+<a href="https://www.youtube.com/ckretrotech"><img src="https://img.shields.io/badge/-FF0000?style=flat&logo=youtube&logoColor=white" alt="YouTube" height="20" align="top"></a> My Youtube Channel: [CyberKewl's Retro Tech](https://www.youtube.com/ckretrotech)
 
-Controller shortcuts for the two screen volumes on the Retroid Pocket Duo.
+Dual Volume lets you control the volume of the top and bottom screens independently using your controller. The Retroid Pocket Duo has built-in support for **Select + L1/R1** to lower and raise the top screen volume. Dual Volume adds **Select + L2/R2** to lower and raise the bottom screen volume.
+
+It also shows an on-screen notification as the volume goes up or down. You can choose which screen it appears on, or simply turn it off.
 
 | Hold | Action |
 |---|---|
@@ -75,6 +77,10 @@ Open Dual Volume and follow the setup guide. Set the triggers to **Digital** or 
 ## Build
 
 See `build.sh`. Use your own signing key and never commit it.
+
+## Development
+
+Dual Volume was developed with the help of Claude, Anthropic’s AI assistant, which wrote the code. I have fully tested and quality-checked the app myself.
 
 ## Credits
 
