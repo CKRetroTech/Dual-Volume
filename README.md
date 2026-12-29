@@ -21,6 +21,10 @@ The volume bar can be turned off, or shown on either screen.
 |---|---|
 | ![Top screen volume bar](screenshots/top-volume-bar.png) | ![Bottom screen volume bar](screenshots/bottom-volume-bar.png) |
 
+## Tested on
+
+- Retroid Pocket Duo
+
 ## Install
 
 > **Unfortunately, a typical tap-to-install will not work.** Dual Volume has to target an older Android version (API 22), because that lets it change the bottom screen volume by itself. Newer Android versions block installing such apps the normal way, so **you must use one of the two methods below.**
