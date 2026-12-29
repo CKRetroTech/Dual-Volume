@@ -52,6 +52,12 @@ cp /sdcard/Download/DualVolume-1.0.apk /data/local/tmp/ && pm install --bypass-l
 
 4. Wait for `Success`.
 
+You may also see a red SELinux message, as below:
+
+<img src="screenshots/ashell-success.png" alt="aShell showing Success followed by a red avc permission message" width="600">
+
+`avc: could not determine enforcing mode: Permission denied` can be ignored **as long as `Success` appears**. If you don’t see `Success`, the app was not installed.
+
 ### Method 2: PC with adb
 
 1. Download [Android SDK Platform-Tools](https://developer.android.com/tools/releases/platform-tools) and unzip it.
