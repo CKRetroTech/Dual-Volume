@@ -25,7 +25,7 @@ The volume bar can be turned off, or shown on either screen.
 
 > **Unfortunately, a typical tap-to-install will not work.** Dual Volume has to target an older Android version (API 22), because that lets it change the bottom screen volume by itself. Newer Android versions block installing such apps the normal way, so **you must use one of the two methods below.**
 
-First, download `DualVolume-1.1.apk` from the [latest release](https://github.com/CKRetroTech/dual-volume/releases/latest).
+First, download `DualVolume-1.0.apk` from the [latest release](https://github.com/CKRetroTech/dual-volume/releases/latest).
 
 ### Method 1: Shizuku (no PC)
 
@@ -45,7 +45,7 @@ First, download `DualVolume-1.1.apk` from the [latest release](https://github.co
 3. Open aShell, allow Shizuku access and run:
 
 ```sh
-cp /sdcard/Download/DualVolume-1.1.apk /data/local/tmp/ && pm install --bypass-low-target-sdk-block /data/local/tmp/DualVolume-1.1.apk
+cp /sdcard/Download/DualVolume-1.0.apk /data/local/tmp/ && pm install --bypass-low-target-sdk-block /data/local/tmp/DualVolume-1.0.apk
 ```
 
 4. Wait for `Success`.
@@ -66,7 +66,7 @@ You may also see a red SELinux message, as below:
 
 ```sh
 ./adb devices
-./adb install --bypass-low-target-sdk-block DualVolume-1.1.apk
+./adb install --bypass-low-target-sdk-block DualVolume-1.0.apk
 ```
 
 On Windows, PowerShell accepts the same commands. In Command Prompt, leave out `./`.

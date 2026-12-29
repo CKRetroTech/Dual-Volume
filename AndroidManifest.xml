@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.duo.bottomvol" android:versionCode="12" android:versionName="1.1">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.duo.bottomvol" android:versionCode="13" android:versionName="1.0">
   <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="22"/>
   <uses-permission android:name="android.permission.WRITE_SETTINGS"/>
   <application android:icon="@mipmap/ic_launcher" android:label="Dual Volume" android:theme="@android:style/Theme.Material.NoActionBar">
