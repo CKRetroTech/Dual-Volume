@@ -88,7 +88,7 @@ See `build.sh`. Use your own signing key and never commit it.
 
 Dual Volume was developed with the help of Claude, Anthropic’s AI assistant, which wrote the code. I have fully tested and quality-checked the app myself.
 
-## More from me
+## YouTube Channel
 
 <a href="https://www.youtube.com/@ckretrotech"><img src="https://img.shields.io/badge/-FF0000?style=flat&logo=youtube&logoColor=white" alt="YouTube" height="20" align="top"></a> My Youtube Channel: [CyberKewl's Retro Tech](https://www.youtube.com/@ckretrotech)
 
