@@ -90,13 +90,40 @@ public class MainActivity extends Activity {
         LinearLayout where = row();
         where.setMinimumHeight(dp(52));
         where.addView(text("Show it on", 15, TEXT, true), new LinearLayout.LayoutParams(0, -2, 1));
-        where.addView(screenChoice("Top screen", false, prefs), new LinearLayout.LayoutParams(-2, dp(44)));
+        where.addView(choice("Top screen", "barOnBottom", false, prefs), new LinearLayout.LayoutParams(-2, dp(44)));
         LinearLayout.LayoutParams gap = new LinearLayout.LayoutParams(-2, dp(44));
         gap.leftMargin = dp(8);
-        where.addView(screenChoice("Bottom screen", true, prefs), gap);
+        where.addView(choice("Bottom screen", "barOnBottom", true, prefs), gap);
         where.setAlpha(prefs.getBoolean("showBar", true) ? 1f : 0.4f);
         bar.addView(where, below(0));
+        LinearLayout shape = row();
+        shape.setMinimumHeight(dp(52));
+        shape.addView(text("Bar direction", 15, TEXT, true), new LinearLayout.LayoutParams(0, -2, 1));
+        shape.addView(choice("Horizontal", "barVertical", false, prefs), new LinearLayout.LayoutParams(-2, dp(44)));
+        LinearLayout.LayoutParams space = new LinearLayout.LayoutParams(-2, dp(44));
+        space.leftMargin = dp(8);
+        shape.addView(choice("Vertical", "barVertical", true, prefs), space);
+        shape.setAlpha(prefs.getBoolean("showBar", true) ? 1f : 0.4f);
+        bar.addView(shape, below(0));
         page.addView(bar, below(18));
+
+        LinearLayout linked = column();
+        linked.setBackground(box(CARD, 18));
+        linked.setPadding(dp(20), dp(8), dp(20), dp(10));
+        Switch link = new Switch(this);
+        link.setText("Link volumes");
+        link.setTextSize(15);
+        link.setTextColor(TEXT);
+        link.setMinHeight(dp(52));
+        link.setChecked(prefs.getBoolean("linkVolumes", false));
+        link.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
+            @Override public void onCheckedChanged(CompoundButton v, boolean on) {
+                prefs.edit().putBoolean("linkVolumes", on).apply();
+            }
+        });
+        linked.addView(link, below(0));
+        linked.addView(text("The physical volume buttons change both screens together, without the volume bar.", 13, MUTED, false));
+        page.addView(linked, below(18));
 
         LinearLayout setup = column();
         setup.setBackground(box(CARD, 18));
@@ -129,8 +156,8 @@ public class MainActivity extends Activity {
         scroll.post(new Runnable() { @Override public void run() { scroll.scrollTo(0, y); } });
     }
 
-    private Button screenChoice(String label, final boolean bottom, final SharedPreferences prefs) {
-        boolean selected = prefs.getBoolean("barOnBottom", false) == bottom;
+    private Button choice(String label, final String key, final boolean value, final SharedPreferences prefs) {
+        boolean selected = prefs.getBoolean(key, false) == value;
         Button b = new Button(this);
         b.setText(label);
         b.setAllCaps(false);
@@ -141,7 +168,7 @@ public class MainActivity extends Activity {
         b.setEnabled(prefs.getBoolean("showBar", true));
         b.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
-                prefs.edit().putBoolean("barOnBottom", bottom).apply();
+                prefs.edit().putBoolean(key, value).apply();
                 build();
             }
         });

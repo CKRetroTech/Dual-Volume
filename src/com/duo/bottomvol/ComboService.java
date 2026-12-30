@@ -3,9 +3,12 @@ package com.duo.bottomvol;
 import android.accessibilityservice.AccessibilityService;
 import android.graphics.Color;
 import android.os.SystemClock;
+import android.provider.Settings;
 import android.hardware.display.DisplayManager;
 import android.os.Build;
 import android.view.Display;
+import android.view.View;
+import android.widget.LinearLayout;
 import android.media.AudioManager;
 import android.graphics.PixelFormat;
 import android.graphics.drawable.GradientDrawable;
@@ -41,7 +44,7 @@ public class ComboService extends AccessibilityService {
         });
     }
 
-    private TextView overlay;
+    private View overlay;
     private WindowManager overlayWindows;
     private int overlayDisplay;
 
@@ -65,13 +68,63 @@ public class ComboService extends AccessibilityService {
         return displays.getDisplay(Display.DEFAULT_DISPLAY);
     }
 
+    private static int dp(Context c, int v) {
+        return Math.round(v * c.getResources().getDisplayMetrics().density);
+    }
+
+    /** Name, one segment per volume step (filling upwards or rightwards), then the number. */
+    private void fillColumn(LinearLayout column, String name, String value) {
+        String[] n = value.split("/");
+        int level = Integer.parseInt(n[0]), max = Integer.parseInt(n[1]);
+        Context c = column.getContext();
+        boolean vertical = column.getOrientation() == LinearLayout.VERTICAL;
+        if (column.getChildCount() != max + 2) {
+            column.removeAllViews();
+            column.addView(label(c, vertical), new LinearLayout.LayoutParams(-2, -2));
+            for (int i = 0; i < max; i++) {
+                LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(
+                        dp(c, vertical ? 28 : 8), dp(c, vertical ? 8 : 28));
+                if (vertical) p.topMargin = dp(c, 3);
+                else p.leftMargin = dp(c, 3);
+                column.addView(new View(c), p);
+            }
+            column.addView(label(c, vertical), new LinearLayout.LayoutParams(-2, -2));
+        }
+        ((TextView) column.getChildAt(0)).setText(vertical && name.equals("Bottom") ? "Bot" : name);
+        int color = name.equals("Top") ? 0xFF8EA2FF : 0xFF4FD1C5;
+        for (int i = 0; i < max; i++) {
+            GradientDrawable segment = new GradientDrawable();
+            segment.setColor((vertical ? max - i <= level : i < level) ? color : 0xFF454954);
+            segment.setCornerRadius(dp(c, 3));
+            column.getChildAt(i + 1).setBackground(segment);
+        }
+        ((TextView) column.getChildAt(max + 1)).setText(String.valueOf(level));
+    }
+
+    private TextView label(Context c, boolean vertical) {
+        TextView t = new TextView(c);
+        t.setTextColor(Color.WHITE);
+        t.setTextSize(14);
+        t.setGravity(Gravity.CENTER);
+        int side = vertical ? 0 : dp(c, 6);
+        t.setPadding(side, dp(c, 3), side, dp(c, 3));
+        if (!vertical) t.setMinWidth(dp(c, 44));
+        return t;
+    }
+
     void showOverlay(String text) {
         if (!getSharedPreferences("settings", MODE_PRIVATE).getBoolean("showBar", true)) {
             hide.run();
             return;
         }
         Display display = target();
-        if (overlay != null && overlayDisplay != display.getDisplayId()) hide.run();
+        // Level messages look like "Top  <bar>  9/15"; anything else is shown as plain text.
+        String[] parts = text.split("  ");
+        boolean bar = parts.length == 3;
+        boolean vertical = bar && getSharedPreferences("settings", MODE_PRIVATE).getBoolean("barVertical", false);
+        if (overlay != null && (overlayDisplay != display.getDisplayId()
+                || bar != (overlay instanceof LinearLayout)
+                || (bar && (((LinearLayout) overlay).getOrientation() == LinearLayout.VERTICAL) != vertical))) hide.run();
         if (overlay == null) {
             Context c = this;
             if (display.getDisplayId() != Display.DEFAULT_DISPLAY) {
@@ -80,10 +133,22 @@ public class ComboService extends AccessibilityService {
                     c = c.createWindowContext(WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY, null);
                 }
             }
-            TextView v = new TextView(c);
-            v.setTextColor(Color.WHITE);
-            v.setTextSize(18);
-            v.setPadding(48, 28, 48, 28);
+            View v;
+            int pad = dp(c, 12);
+            if (bar) {
+                LinearLayout column = new LinearLayout(c);
+                column.setOrientation(vertical ? LinearLayout.VERTICAL : LinearLayout.HORIZONTAL);
+                column.setGravity(vertical ? Gravity.CENTER_HORIZONTAL : Gravity.CENTER_VERTICAL);
+                if (vertical) column.setPadding(pad, pad, pad, pad);
+                else column.setPadding(dp(c, 18), pad, dp(c, 18), pad);
+                v = column;
+            } else {
+                TextView line = new TextView(c);
+                line.setTextColor(Color.WHITE);
+                line.setTextSize(18);
+                line.setPadding(48, 28, 48, 28);
+                v = line;
+            }
             GradientDrawable bg = new GradientDrawable();
             bg.setColor(0xE6202124);
             bg.setCornerRadius(48);
@@ -93,8 +158,13 @@ public class ComboService extends AccessibilityService {
                     WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY,
                     WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE | WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE,
                     PixelFormat.TRANSLUCENT);
-            p.gravity = Gravity.TOP | Gravity.CENTER_HORIZONTAL;
-            p.y = 60;
+            if (vertical) {
+                p.gravity = Gravity.END | Gravity.CENTER_VERTICAL;
+                p.x = dp(c, 16);
+            } else {
+                p.gravity = Gravity.TOP | Gravity.CENTER_HORIZONTAL;
+                p.y = 60;
+            }
             overlayWindows = c.getSystemService(WindowManager.class);
             try {
                 overlayWindows.addView(v, p);
@@ -104,7 +174,8 @@ public class ComboService extends AccessibilityService {
             overlay = v;
             overlayDisplay = display.getDisplayId();
         }
-        overlay.setText(text);
+        if (bar) fillColumn((LinearLayout) overlay, parts[0], parts[2]);
+        else ((TextView) overlay).setText(text);
         handler.removeCallbacks(hide);
         handler.postDelayed(hide, 1200);
     }
@@ -113,6 +184,8 @@ public class ComboService extends AccessibilityService {
     private int lastTop = -1;
     private boolean topHeld;
     private long watchUntil;
+    private long linkUntil; // physical volume buttons, while linking is on
+    private long buttonsUntil; // physical volume buttons, linked or not
 
     private final Runnable watchTop = new Runnable() {
         @Override public void run() {
@@ -133,13 +206,26 @@ public class ComboService extends AccessibilityService {
     private boolean showTop(boolean always) {
         AudioManager audio = getSystemService(AudioManager.class);
         int level = audio.getStreamVolume(AudioManager.STREAM_MUSIC);
+        if (SystemClock.uptimeMillis() < linkUntil) matchBottom(audio, level);
         boolean changed = level != lastTop;
         lastTop = level;
-        if (changed || always) {
+        // The physical volume buttons never show our bar. The margin catches a late volume broadcast.
+        boolean byButtons = buttonsUntil > 0 && SystemClock.uptimeMillis() < buttonsUntil + 1500;
+        if (!byButtons && (changed || always)) {
             int max = audio.getStreamMaxVolume(AudioManager.STREAM_MUSIC);
             showOverlay("Top  " + Volume.bar(level, max) + "  " + level + "/" + max);
         }
         return changed;
+    }
+
+    private void matchBottom(AudioManager audio, int top) {
+        int target = Math.round(top * 15f / audio.getStreamMaxVolume(AudioManager.STREAM_MUSIC));
+        if (Volume.get(this) == target) return;
+        try {
+            Settings.System.putInt(getContentResolver(), Volume.KEY, target);
+        } catch (Exception e) {
+            linkUntil = 0; // "Modify system settings" is off
+        }
     }
 
     /** Covers changes made any other way, such as a volume slider. */
@@ -161,6 +247,7 @@ public class ComboService extends AccessibilityService {
 
         if (code == KeyEvent.KEYCODE_BUTTON_SELECT) {
             selectDown = down;
+            if (down) buttonsUntil = linkUntil = 0; // a combo is starting
             if (!down) handler.removeCallbacks(repeat);
             return false; // Select still works normally
         }
@@ -168,6 +255,11 @@ public class ComboService extends AccessibilityService {
         if ((shoulder && (selectDown || topHeld))
                 || code == KeyEvent.KEYCODE_VOLUME_UP || code == KeyEvent.KEYCODE_VOLUME_DOWN) {
             // Never consumed: the system still does the actual volume change.
+            boolean link = !shoulder && !selectDown
+                    && getSharedPreferences("settings", MODE_PRIVATE).getBoolean("linkVolumes", false);
+            linkUntil = link ? SystemClock.uptimeMillis() + (down ? 3000 : 400) : 0;
+            boolean physical = !shoulder && !selectDown;
+            buttonsUntil = physical ? SystemClock.uptimeMillis() + (down ? 3000 : 400) : 0;
             topHeld = down;
             watch(down ? 3000 : 400);
             return false;

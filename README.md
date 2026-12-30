@@ -11,15 +11,23 @@ It also shows an on-screen notification as the volume goes up or down. You can c
 
 The volume bar can be turned off, or shown on either screen.
 
+- Show the volume bar horizontally or vertically.
+- Optionally link both screens to the physical volume buttons (off by default).
+- The physical volume buttons never show the app’s volume bar.
+
 ## Screenshots
 
 ### Main App
 
-![Dual Volume main app: controls, settings and permissions](screenshots/main-app.png)
+![Dual Volume main app: controls, settings and permissions](screenshots/main-app-1.1.png)
 
 | Top screen volume bar | Bottom screen volume bar |
 |---|---|
 | ![Top screen volume bar](screenshots/top-volume-bar.png) | ![Bottom screen volume bar](screenshots/bottom-volume-bar.png) |
+
+| Top screen vertical bar | Bottom screen vertical bar |
+|---|---|
+| ![Top screen vertical volume bar](screenshots/top-vertical-bar.png) | ![Bottom screen vertical volume bar](screenshots/bottom-vertical-bar.png) |
 
 ## Tested on
 
@@ -29,7 +37,7 @@ The volume bar can be turned off, or shown on either screen.
 
 > **Unfortunately, a typical tap-to-install will not work.** Dual Volume has to target an older Android version (API 22), because that lets it change the bottom screen volume by itself. Newer Android versions block installing such apps the normal way, so **you must use one of the two methods below.**
 
-First, download `DualVolume-1.0.apk` from the [latest release](https://github.com/CKRetroTech/dual-volume/releases/latest).
+First, download `DualVolume-1.1.apk` from the [latest release](https://github.com/CKRetroTech/dual-volume/releases/latest).
 
 ### Method 1: Shizuku (no PC)
 
@@ -49,7 +57,7 @@ First, download `DualVolume-1.0.apk` from the [latest release](https://github.co
 3. Open aShell, allow Shizuku access and run:
 
 ```sh
-cp /sdcard/Download/DualVolume-1.0.apk /data/local/tmp/ && pm install --bypass-low-target-sdk-block /data/local/tmp/DualVolume-1.0.apk
+cp /sdcard/Download/DualVolume-1.1.apk /data/local/tmp/ && pm install --bypass-low-target-sdk-block /data/local/tmp/DualVolume-1.1.apk
 ```
 
 4. Wait for `Success`.
@@ -70,7 +78,7 @@ You may also see a red SELinux message, as below:
 
 ```sh
 ./adb devices
-./adb install --bypass-low-target-sdk-block DualVolume-1.0.apk
+./adb install --bypass-low-target-sdk-block DualVolume-1.1.apk
 ```
 
 On Windows, PowerShell accepts the same commands. In Command Prompt, leave out `./`.
