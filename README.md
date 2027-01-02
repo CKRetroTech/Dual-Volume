@@ -19,7 +19,7 @@ The volume bar can be turned off, or shown on either screen.
 
 ### Main App
 
-![Dual Volume main app: controls, settings and permissions](screenshots/main-app-1.1.png)
+![Dual Volume main app: controls, settings and permissions](screenshots/main-app-1.2.png)
 
 | Top screen volume bar | Bottom screen volume bar |
 |---|---|
