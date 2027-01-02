@@ -221,11 +221,7 @@ public class ComboService extends AccessibilityService {
     private void matchBottom(AudioManager audio, int top) {
         int target = Math.round(top * 15f / audio.getStreamMaxVolume(AudioManager.STREAM_MUSIC));
         if (Volume.get(this) == target) return;
-        try {
-            Settings.System.putInt(getContentResolver(), Volume.KEY, target);
-        } catch (Exception e) {
-            linkUntil = 0; // "Modify system settings" is off
-        }
+        Volume.set(this, target);
     }
 
     /** Covers changes made any other way, such as a volume slider. */

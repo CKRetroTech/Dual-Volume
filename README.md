@@ -35,62 +35,24 @@ The volume bar can be turned off, or shown on either screen.
 
 ## Install
 
-> **Unfortunately, a typical tap-to-install will not work.** Dual Volume has to target an older Android version (API 22), because that lets it change the bottom screen volume by itself. Newer Android versions block installing such apps the normal way, so **you must use one of the two methods below.**
+From version 1.2, **just tap the APK to install it**. No Shizuku, PC or scripts needed.
 
-First, download `DualVolume-1.1.apk` from the [latest release](https://github.com/CKRetroTech/dual-volume/releases/latest).
+1. Download `DualVolume-1.2.apk` from the [latest release](https://github.com/CKRetroTech/Dual-Volume/releases/latest).
+2. Tap the file, and allow installs from your browser or file manager if asked.
+3. Open Dual Volume and turn on its accessibility service using the setup guide.
+4. If Android says **Restricted setting**, open the app’s **App info** page, tap the ⋮ menu, choose **Allow restricted settings** and try again.
+5. Set the triggers to **Digital** or **Both**.
 
-### Method 1: Shizuku (no PC)
+Updating from 1.0 or 1.1 also works with a tap. To go back to an older version, uninstall 1.2 first.
 
-**Set up Shizuku**
+## Requirements
 
-1. Install Shizuku from the [official site](https://shizuku.rikka.app/).
-2. Enable Developer options: **Settings → About** and tap **Build number** seven times.
-3. Connect to Wi-Fi, then turn on **Wireless debugging** in Developer options.
-4. Open Shizuku and tap **Pairing** under “Start via Wireless debugging”.
-5. In Wireless debugging, tap **Pair device with pairing code**, then enter the code in the Shizuku notification.
-6. Back in Shizuku, tap **Start** and check that it says it is running.
-
-**Install with aShell**
-
-1. Install [aShell from F-Droid](https://f-droid.org/packages/in.sunilpaulmathew.ashell/).
-2. Make sure the APK is in your **Download** folder.
-3. Open aShell, allow Shizuku access and run:
-
-```sh
-cp /sdcard/Download/DualVolume-1.1.apk /data/local/tmp/ && pm install --bypass-low-target-sdk-block /data/local/tmp/DualVolume-1.1.apk
-```
-
-4. Wait for `Success`.
-
-You may also see a red SELinux message, as below:
-
-<img src="screenshots/ashell-success.png" alt="aShell showing Success followed by a red avc permission message" width="600">
-
-`avc: could not determine enforcing mode: Permission denied` can be ignored **as long as `Success` appears**. If you don’t see `Success`, the app was not installed.
-
-### Method 2: PC with adb
-
-1. Download [Android SDK Platform-Tools](https://developer.android.com/tools/releases/platform-tools) and unzip it.
-2. On the handheld, enable Developer options (tap **Build number** seven times), then turn on **USB debugging**.
-3. Connect the handheld to the PC with a USB cable and accept the debugging prompt.
-4. Put the APK in the unzipped `platform-tools` folder and open a terminal there.
-5. Check the device is listed, then install:
-
-```sh
-./adb devices
-./adb install --bypass-low-target-sdk-block DualVolume-1.1.apk
-```
-
-On Windows, PowerShell accepts the same commands. In Command Prompt, leave out `./`.
-
-### After installing
-
-Open Dual Volume and follow the setup guide. Set the triggers to **Digital** or **Both**. Shizuku and the PC are only needed to install.
+Dual Volume 1.2 needs Retroid’s built-in PServer service (PServerBinder). The app shows **✓ On** for it when it is working. A firmware update could change or remove this service.
 
 ## Permissions
 
-- **Modify system settings:** changes the bottom screen volume.
 - **Accessibility service:** receives button presses to detect the shortcuts. It does not request access to screen content.
+- **PServer:** Dual Volume uses this vendor root service to change the bottom screen volume. It only sends a check of its access and commands to read or set that one setting.
 
 ## Build
 
@@ -106,4 +68,4 @@ Dual Volume was developed with the help of Claude, Anthropic’s AI assistant, w
 
 ## Credits
 
-[DuoVolumeLink](https://github.com/ctyldsley/DuoVolumeLink) showed the bottom screen volume setting and the low-target approach.
+[DuoVolumeLink](https://github.com/ctyldsley/DuoVolumeLink) showed the bottom screen volume setting used by this app.

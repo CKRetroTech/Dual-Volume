@@ -59,9 +59,9 @@ public class MainActivity extends Activity {
         }), new LinearLayout.LayoutParams(-2, dp(44)));
         page.addView(header);
 
-        boolean canWrite = Settings.System.canWrite(this);
+        if (root == null) checkRoot();
         boolean service = serviceOn();
-        if (!canWrite || !service) page.addView(guide(canWrite, service), below(18));
+        if (!service) page.addView(guide(), below(18));
 
         LinearLayout cards = row();
         cards.addView(card("Top screen", BLUE, "R1", "L1"), weighted(0));
@@ -128,12 +128,11 @@ public class MainActivity extends Activity {
         LinearLayout setup = column();
         setup.setBackground(box(CARD, 18));
         setup.setPadding(dp(20), dp(8), dp(20), dp(8));
-        setup.addView(setting("Modify system settings", "Needed for bottom screen volume",
-                Settings.System.canWrite(this), new View.OnClickListener() {
-            @Override public void onClick(View v) {
-                startActivity(new Intent(Settings.ACTION_MANAGE_WRITE_SETTINGS,
-                        Uri.parse("package:" + getPackageName())));
-            }
+        boolean ready = "ready".equals(root);
+        setup.addView(setting("Device root service (PServer)",
+                ready ? "Changes the bottom screen volume" : root == null ? "Checking\u2026" : "Problem: " + root,
+                ready, new View.OnClickListener() {
+            @Override public void onClick(View v) { checkRoot(); }
         }));
         View divider = new View(this);
         divider.setBackgroundColor(LINE);
@@ -144,7 +143,7 @@ public class MainActivity extends Activity {
                 startActivity(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS));
             }
         }));
-        if (canWrite && service) page.addView(setup, below(18));
+        page.addView(setup, below(18));
 
         final int y = scroller == null ? 0 : scroller.getScrollY();
         final ScrollView scroll = new ScrollView(this);
@@ -239,21 +238,36 @@ public class MainActivity extends Activity {
         return t;
     }
 
-    private View guide(boolean canWrite, boolean service) {
+    private String root; // null while checking, "ready", or the reason it failed
+
+    private void checkRoot() {
+        new Thread(new Runnable() {
+            @Override public void run() {
+                String result;
+                try {
+                    String id = PServer.run("id");
+                    result = id.contains("uid=0") ? "ready" : "unexpected reply";
+                } catch (Exception e) {
+                    result = String.valueOf(e.getMessage());
+                }
+                final String done = result;
+                runOnUiThread(new Runnable() {
+                    @Override public void run() {
+                        root = done;
+                        if (!isFinishing()) build();
+                    }
+                });
+            }
+        }).start();
+    }
+
+    private View guide() {
         LinearLayout g = column();
         g.setBackground(box(CARD, 18));
         g.setPadding(dp(20), dp(16), dp(20), dp(18));
-        g.addView(text("Finish setup  (" + ((canWrite ? 1 : 0) + (service ? 1 : 0)) + " of 2 done)", 18, TEXT, true));
-        g.addView(text("Dual Volume won't work without these two permissions.", 14, MUTED, false), below(6));
-        step(g, "1. Allow modifying system settings", canWrite,
-                "Why: lets the app change the bottom screen volume.\n\nTap the button below.\nSwitch on \"Allow modifying system settings\".\nPress Back to return here.",
-                "Open system settings", new View.OnClickListener() {
-            @Override public void onClick(View v) {
-                startActivity(new Intent(Settings.ACTION_MANAGE_WRITE_SETTINGS,
-                        Uri.parse("package:" + getPackageName())));
-            }
-        });
-        step(g, "2. Turn on the accessibility service", service,
+        g.addView(text("Finish setup", 18, TEXT, true));
+        g.addView(text("Dual Volume won't work without its accessibility service.", 14, MUTED, false), below(6));
+        step(g, "1. Turn on the accessibility service", false,
                 "Why: lets the app notice your button combos while you play. It doesn't read your screen.\n\n"
                 + "Tap the button below.\nFind Dual Volume, often under Downloaded apps or Installed apps.\n"
                 + "Switch it on and confirm with Allow.\nPress Back until you return here.",
@@ -262,9 +276,9 @@ public class MainActivity extends Activity {
                 startActivity(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS));
             }
         });
-        if (!service) {
+        {
             g.addView(text("Seeing \"Restricted setting\"? Open App info, tap the \u22EE menu, choose "
-                    + "Allow restricted settings, then try step 2 again.", 13, MUTED, false), below(14));
+                    + "Allow restricted settings, then try step 1 again.", 13, MUTED, false), below(14));
             Button info = action("Open App info", LINE, TEXT, new View.OnClickListener() {
                 @Override public void onClick(View v) {
                     startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
@@ -350,7 +364,7 @@ public class MainActivity extends Activity {
             r.addView(text("\u2713 On", 14, GREEN, true));
         } else {
             Button btn = new Button(this);
-            btn.setText("Turn on");
+            btn.setText(title.startsWith("Device") ? "Retry" : "Turn on");
             btn.setAllCaps(false);
             btn.setTextColor(BG);
             btn.setBackground(box(BLUE, 22));
